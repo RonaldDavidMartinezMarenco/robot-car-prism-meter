@@ -24,12 +24,12 @@ void AcebottCarShield::begin() {
 //   speed : 0-255
 // ============================================================
 void AcebottCarShield::move(int dir, int speed1, int speed2) {
-  digitalWrite(EN_PIN, LOW); // habilita los driver de los motores
-  analogWrite(PWM_PIN, abs(speed1)); //setear velocidad - ruedas derechas
-  analogWrite(PWM2_PIN, abs(speed2)); // ruedas izquierdas   #Test with 5 
-  digitalWrite(STCP_PIN, LOW); //abrir puerta de datos
-  shiftOut(DATA_PIN, SHCP_PIN, MSBFIRST, dir); // enviar bits secuencialmente
-  digitalWrite(STCP_PIN, HIGH); // motores reciben la orden
+  digitalWrite(EN_PIN, LOW); 
+  analogWrite(PWM_PIN, abs(speed1)); 
+  analogWrite(PWM2_PIN, abs(speed2)); 
+  digitalWrite(STCP_PIN, LOW); 
+  shiftOut(DATA_PIN, SHCP_PIN, MSBFIRST, dir); 
+  digitalWrite(STCP_PIN, HIGH); 
 }
 
 // ============================================================
@@ -42,7 +42,7 @@ void AcebottCarShield::stop() {
 // ============================================================
 // Movimientos cardinales
 // ============================================================
-void AcebottCarShield::forward(int speedRight, int speedLeft) { //10100011
+void AcebottCarShield::forward(int speedRight, int speedLeft) { 
   move(M1_FORWARD | M2_FORWARD | M3_FORWARD | M4_FORWARD, speedRight, speedLeft);
 }
 
